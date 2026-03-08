@@ -1,0 +1,38 @@
+[package]
+name = "women-of-web3"
+version = "0.1.0"
+edition = "2021"
+description = "CLI for TributeWall smart contract — Women of Web3 Tribute Wall"
+license = "MIT"
+repository = "https://github.com/panditdhamdhere/women-of-web3"
+keywords = ["web3", "blockchain", "base", "tribute", "iwd"]
+categories = ["command-line-utilities", "cryptography::cryptocurrencies"]
+default-run = "woweb3"
+
+[[bin]]
+name = "woweb3"
+path = "src/main.rs"
+
+[[bin]]
+name = "women-of-web3"
+path = "src/main.rs"
+
+[profile.release]
+lto = true
+codegen-units = 1
+strip = true
+panic = "abort"
+
+[dependencies]
+# alloy 0.9 has serde __private compat issues with current serde; using 1.x
+crossterm = "0.28"
+alloy = { version = "1", features = ["contract", "provider-http", "signer-local"] }
+clap = { version = "4", features = ["derive"] }
+tokio = { version = "1", features = ["full"] }
+dotenv = "0.15"
+colored = "2"
+chrono = "0.4"
+eyre = "0.6"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+reqwest = { version = "0.12", default-features = false, features = ["rustls-tls"] }
